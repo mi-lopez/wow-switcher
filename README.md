@@ -1,101 +1,100 @@
 # WoW Switcher
 
-Herramienta para cambiar rápido entre varios clientes de World of Warcraft abiertos a la vez (multibox con 5 cuentas en el mismo PC). Reemplaza el `Alt+Tab`.
+Lightweight window switcher for **World of Warcraft multiboxing** on a single Windows PC. It replaces `Alt+Tab` with direct hotkeys to each game client, adds one-key window layouts, and can focus the client under your mouse.
 
-> **EN:** Lightweight Windows hotkey switcher for World of Warcraft multiboxing: Alt+1..5 jumps to client 1..5, Alt+0 toggles "big main" / tiled layouts, Alt+9 maximizes, Alt+8 focus-follows-mouse. It only switches the active window and never sends keystrokes to the game (no key broadcasting).
+It **only changes the active window**. It never sends keystrokes or input to the game (no key broadcasting), so it behaves exactly like clicking on a window yourself.
 
-## Requisitos
+- Single PowerShell script with embedded C#. Nothing to install, no dependencies.
+- Tray icon with pause, layout and exit options.
+- Works with any number of clients (hotkeys preconfigured for 5).
 
-- Windows 10/11 con PowerShell 5.1 (viene instalado).
-- WoW en **modo ventana** (para las disposiciones de `Alt+0`). Por defecto busca el proceso `Wow`; cámbialo en `$ProcessName` si tu cliente se llama distinto (por ejemplo `WowClassic`).
+## Hotkeys
 
-## Instalación
-
-1. Descarga el repo (**Code → Download ZIP**) y descomprímelo en una carpeta, por ejemplo `%USERPROFILE%\WoWSwitcher`.
-2. Doble clic en `Iniciar WoW Switcher.vbs`. Aparece un aviso y un ícono en la bandeja del sistema.
-3. *(Opcional)* Para que arranque con Windows: `Win+R` → `shell:startup` y crea ahí un acceso directo a `Iniciar WoW Switcher.vbs`.
-
-Si Windows bloquea el script: clic derecho en `WoWSwitcher.ps1` → Propiedades → **Desbloquear**.
-
-## Atajos
-
-| Atajo | Acción |
+| Hotkey | Action |
 |---|---|
-| `Alt + 1` … `Alt + 5` | Ir al cliente 1, 2, 3, 4 o 5 |
-| `Alt + º` (tecla a la izquierda del 1) | Ir al siguiente cliente (en ciclo) |
-| `Alt + 0` | Alterna la disposición de las ventanas: **main grande** (WoW 1 arriba a todo el ancho, 2/3 de alto; los demás en fila abajo) ↔ **mosaico** (todos iguales: 2x2 con 4 clientes, 3x2 con 5: 1 2 3 / 4 5) |
-| `Alt + 9` | Maximiza el WoW activo; pulsando otra vez vuelve a su tamaño y posición anteriores |
-| `Alt + 8` | Activa/desactiva **activar ventana con el ratón**: el WoW que tiene el ratón encima pasa a ser el activo sin hacer clic (encendido al arrancar) |
+| `Alt + 1` … `Alt + 5` | Jump to client 1, 2, 3, 4 or 5 |
+| `Alt + º` / `` Alt + ` `` (key left of `1`) | Cycle to the next client |
+| `Alt + 0` | Toggle layout: **big main** (client 1 full width, 2/3 height; the rest in a row below) ↔ **tiled** (2x2 with 4 clients, 3x2 with 5) |
+| `Alt + 9` | Maximize the active client; press again to restore its previous size and position |
+| `Alt + 8` | Toggle **focus follows mouse**: the client under the cursor becomes active without clicking (on by default) |
 
-- Los clientes se numeran por **orden de apertura** (el primero abierto es el 1). Se recalcula en cada pulsación, así que cerrar/abrir clientes no rompe nada.
-- El título de cada ventana se cambia a `WoW 1`, `WoW 2`, ... para reconocerlas en la barra de tareas.
-- Mientras corre, esos atajos los "captura" Windows: el juego no los recibe.
-- Solo cambia la ventana activa; no envía teclas al juego (no hay key broadcasting).
+- Clients are numbered by **launch order** (the first one opened is `1`). The order is recalculated on every keypress, so closing or reopening clients never breaks it.
+- Window titles are renamed to `WoW 1`, `WoW 2`, … so you can tell them apart in the taskbar.
+- While the switcher runs, Windows captures these hotkeys and the game does not receive them.
 
-## Archivos
+## Requirements
 
-| Archivo | Qué es |
+- Windows 10 or 11 with Windows PowerShell 5.1 (preinstalled).
+- The game in **windowed** or windowed-fullscreen mode, needed for the `Alt+0` layouts.
+- By default it looks for the `Wow` process. Change `$ProcessName` if your client is named differently (for example `WowClassic`).
+
+## Installation
+
+1. Download this repository (**Code → Download ZIP**) and extract it anywhere, for example `%USERPROFILE%\WoWSwitcher`.
+2. Double-click `Iniciar WoW Switcher.vbs`. A notification appears and an icon shows up in the system tray.
+3. *(Optional)* To start it with Windows, press `Win+R`, type `shell:startup` and create a shortcut to `Iniciar WoW Switcher.vbs` in that folder.
+
+If Windows blocks the script, right-click `WoWSwitcher.ps1` → **Properties** → check **Unblock**.
+
+## Tray menu
+
+Right-click the tray icon. Menu labels are currently in Spanish:
+
+| Menu item | What it does |
 |---|---|
-| `WoWSwitcher.ps1` | El programa. PowerShell 5.1 + C# embebido (`Add-Type`) con `RegisterHotKey` y un ícono en la bandeja (`NotifyIcon`). La sección **CONFIGURACION** al inicio define las teclas. |
-| `Iniciar WoW Switcher.vbs` | Lanzador: ejecuta el `.ps1` sin ventana de consola. |
-| `README.md` | Este archivo. |
-| `CLAUDE.md` | Importa este README para dar contexto a Claude Code al abrir un chat en esta carpeta. |
+| **Activar ventana con el raton** | Focus follows mouse on/off (same as `Alt+8`) |
+| **Main grande / mosaico** | Big main / tiled layout (same as `Alt+0`) |
+| **Renumerar ventanas** | Resets the `WoW 1..N` window titles |
+| **Pausar** | Temporarily disables the hotkeys, for example while typing in chat |
+| **Salir** | Exits the program |
 
-Fuera de esta carpeta:
+Only one instance can run at a time. Launching it again does nothing.
 
-- **Inicio automático con Windows (opcional):** acceso directo `WoW Switcher.lnk` en
-  `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\ (`shell:startup`)`
-  (apunta a `wscript.exe "<carpeta del switcher>\Iniciar WoW Switcher.vbs"`). Bórralo para que no arranque solo.
-- **WoW:** cualquier cliente cuyo proceso se llame `$ProcessName` (por defecto `Wow.exe`).
+## Configuration
 
-## Uso
-
-- **Iniciar:** doble clic en `Iniciar WoW Switcher.vbs` (o arranca solo al encender el PC). Aparece un aviso "WoW Switcher activo" y un ícono en la bandeja.
-- **Ícono en la bandeja (clic derecho):**
-  - **Pausar:** desactiva los atajos temporalmente (por ejemplo para chatear).
-  - **Activar ventana con el ratón:** lo mismo que `Alt+8`.
-  - **Main grande / mosaico:** lo mismo que `Alt+0`.
-  - **Renumerar ventanas:** vuelve a poner los títulos `WoW 1..N`.
-  - **Salir:** cierra el programa.
-- Solo puede haber una instancia a la vez (mutex global); lanzarlo de nuevo no hace nada.
-
-## Cambiar las teclas
-
-Editar la sección CONFIGURACION de `WoWSwitcher.ps1` y reiniciar el programa (Salir + volver a iniciar):
+Edit the **CONFIGURACION** block at the top of `WoWSwitcher.ps1`, then restart the program (tray → Salir, then launch it again):
 
 ```powershell
-$Modifier   = "Alt"                     # "Alt", "Control", "Shift" o combinados: "Control,Alt"
-$DirectKeys = @("D1","D2","D3","D4","D5")    # nombres de System.Windows.Forms.Keys (D1 = tecla 1, F9, NumPad1, ...)
-$CycleKey   = "Oemtilde"                # tecla del ciclo (º en teclado español)
-$LayoutKey  = "D0"                      # tecla que alterna main grande / mosaico
-$MainHeight = 2/3                       # parte de la altura que ocupa el main en "main grande"
-$MaximizeKey = "D9"                     # tecla que maximiza / restaura el WoW activo
-$HoverKey     = "D8"                    # tecla que activa/desactiva el cambio con el ratón
-$HoverOn      = $true                   # encendido al arrancar
-$HoverDelayMs = 50                      # ms con el ratón quieto sobre otra ventana de WoW antes de cambiar
-$ProcessName = "Wow"                    # nombre del proceso del juego
+$Modifier     = "Alt"                         # "Alt", "Control", "Shift" or combined: "Control,Alt"
+$DirectKeys   = @("D1","D2","D3","D4","D5")   # System.Windows.Forms.Keys names (D1 = key 1, F9, NumPad1, ...)
+$CycleKey     = "Oemtilde"                    # cycle key (º on Spanish layouts, ` on US layouts)
+$LayoutKey    = "D0"                          # toggles big main / tiled
+$MainHeight   = 2/3                           # share of screen height used by the main in "big main"
+$MaximizeKey  = "D9"                          # maximize / restore the active client
+$HoverKey     = "D8"                          # toggles focus follows mouse
+$HoverOn      = $true                         # focus follows mouse enabled at startup
+$HoverDelayMs = 50                            # ms the cursor must rest over another client before switching
+$ProcessName  = "Wow"                         # game process name
 ```
 
-Si un atajo ya lo usa otro programa, el aviso al iniciar indica cuál no se pudo registrar.
+Add more entries to `$DirectKeys` to support more clients. If a hotkey is already taken by another program, the startup notification tells you which one failed to register.
 
-## Detalles técnicos
+## Files
 
-- Para traer la ventana al frente se usa `AttachThreadInput` + `BringWindowToTop` + `SetForegroundWindow`. Si el cliente está minimizado se restaura (`ShowWindow SW_RESTORE`).
-- Los clientes se detectan con `Process.GetProcessesByName("Wow")` filtrando los que tienen ventana principal, ordenados por `StartTime`.
-- Disposición (`Alt+0`): usa el área de trabajo de la pantalla principal (sin barra de tareas) en píxeles físicos (`SetThreadDpiAwarenessContext` per-monitor v2) y `SetWindowPos`, compensando el borde invisible de Windows 10/11 con `DwmGetWindowAttribute(DWMWA_EXTENDED_FRAME_BOUNDS)`. Si el main ya ocupa todo el ancho pasa a mosaico; si no, a main grande. Requiere WoW en modo ventana.
-- Ratón (`Alt+8`): un temporizador cada 15 ms mira la ventana bajo el cursor (`WindowFromPoint` + `GetAncestor`). Solo cambia si la ventana activa ya es un WoW (no roba el foco a otros programas), si el cursor lleva `$HoverDelayMs` sobre otro WoW y si no hay ningún botón del ratón pulsado (girar cámara, arrastrar). No envía teclas: solo cambia la ventana activa, igual que un clic.
-- Para comprobar que compila sin ejecutarlo: extraer el bloque C# entre `-TypeDefinition @"` y `"@` y pasarlo a `Add-Type`.
+| File | Purpose |
+|---|---|
+| `WoWSwitcher.ps1` | The program: PowerShell 5.1 with embedded C# (`Add-Type`), `RegisterHotKey` and a `NotifyIcon` tray icon. |
+| `Iniciar WoW Switcher.vbs` | Launcher that runs the script without a console window. |
+| `CLAUDE.md` | Context for Claude Code when working in this folder (imports this README). |
 
-## Historial
+## How it works
 
-- 2026-12-15: creado. Atajos Alt+1..4 y Alt+º. Inicio automático con Windows añadido.
-- 2026-12-16: el usuario pasa a jugar con 4 clientes; verificado que Alt+1..4 y la renumeración WoW 1..4 funcionan sin cambios.
-- 2026-12-16: añadido `Alt+0` (y opción en la bandeja) que alterna entre "main grande" y mosaico 2x2.
-- 2026-12-16: añadido `Alt+9` que maximiza el WoW activo / lo restaura (ShowWindow SW_MAXIMIZE / SW_RESTORE; Windows recuerda la posición previa).
-- 2026-12-17: añadido `Alt+8`: activar la ventana de WoW que tiene el ratón encima, sin clic (encendido por defecto).
-- 2026-12-17: hover más rápido (espera 50 ms, comprobación cada 15 ms).
-- 2026-12-22: el usuario añade un 5º cliente: añadido `Alt+5`; con 5 clientes el mosaico es 3x2 (un hueco libre abajo a la derecha) y en "main grande" hay 4 alts en la fila de abajo.
+- **Bringing a window to front:** `AttachThreadInput` + `BringWindowToTop` + `SetForegroundWindow`. Minimized clients are restored with `ShowWindow(SW_RESTORE)`.
+- **Client discovery:** `Process.GetProcessesByName($ProcessName)`, keeping processes with a main window, sorted by `StartTime`.
+- **Layouts:** uses the primary screen's work area (excluding the taskbar) in physical pixels (`SetThreadDpiAwarenessContext`, per-monitor v2) and `SetWindowPos`. It compensates for the invisible Windows 10/11 border with `DwmGetWindowAttribute(DWMWA_EXTENDED_FRAME_BOUNDS)`.
+- **Focus follows mouse:** a 15 ms timer checks the window under the cursor (`WindowFromPoint` + `GetAncestor`). It only switches when:
+  - the active window is already a game client, so it never steals focus from other programs;
+  - the cursor has rested on another client for `$HoverDelayMs`;
+  - no mouse button is held down, so camera rotation and drags are not interrupted.
+- **Compile check without running:** extract the C# block between `-TypeDefinition @"` and `"@` and pass it to `Add-Type`.
 
-## Licencia
+## Changelog
 
-MIT. Ver [LICENSE](LICENSE).
+- **2026-12-22:** support for a 5th client (`Alt+5`, 3x2 tiled layout).
+- **2026-12-17:** focus follows mouse (`Alt+8`), tuned to 50 ms / 15 ms.
+- **2026-12-16:** `Alt+0` layouts (big main / tiled) and `Alt+9` maximize/restore.
+- **2026-12-15:** first version: `Alt+1..4`, cycle key, start with Windows.
+
+## License
+
+[MIT](LICENSE)
