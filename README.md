@@ -2,6 +2,21 @@
 
 Herramienta para cambiar rápido entre varios clientes de World of Warcraft abiertos a la vez (multibox con 5 cuentas en el mismo PC). Reemplaza el `Alt+Tab`.
 
+> **EN:** Lightweight Windows hotkey switcher for World of Warcraft multiboxing: Alt+1..5 jumps to client 1..5, Alt+0 toggles "big main" / tiled layouts, Alt+9 maximizes, Alt+8 focus-follows-mouse. It only switches the active window and never sends keystrokes to the game (no key broadcasting).
+
+## Requisitos
+
+- Windows 10/11 con PowerShell 5.1 (viene instalado).
+- WoW en **modo ventana** (para las disposiciones de `Alt+0`). Por defecto busca el proceso `Wow`; cámbialo en `$ProcessName` si tu cliente se llama distinto (por ejemplo `WowClassic`).
+
+## Instalación
+
+1. Descarga el repo (**Code → Download ZIP**) y descomprímelo en una carpeta, por ejemplo `%USERPROFILE%\WoWSwitcher`.
+2. Doble clic en `Iniciar WoW Switcher.vbs`. Aparece un aviso y un ícono en la bandeja del sistema.
+3. *(Opcional)* Para que arranque con Windows: `Win+R` → `shell:startup` y crea ahí un acceso directo a `Iniciar WoW Switcher.vbs`.
+
+Si Windows bloquea el script: clic derecho en `WoWSwitcher.ps1` → Propiedades → **Desbloquear**.
+
 ## Atajos
 
 | Atajo | Acción |
@@ -28,10 +43,10 @@ Herramienta para cambiar rápido entre varios clientes de World of Warcraft abie
 
 Fuera de esta carpeta:
 
-- **Inicio automático con Windows:** acceso directo `WoW Switcher.lnk` en
-  `C:\Users\migue\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\`
-  (apunta a `wscript.exe "C:\Users\migue\WoWSwitcher\Iniciar WoW Switcher.vbs"`). Bórralo para que no arranque solo.
-- **WoW:** `C:\Program Files (x86)\World of Warcraft\_forever_\` (proceso `Wow.exe`).
+- **Inicio automático con Windows (opcional):** acceso directo `WoW Switcher.lnk` en
+  `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\ (`shell:startup`)`
+  (apunta a `wscript.exe "<carpeta del switcher>\Iniciar WoW Switcher.vbs"`). Bórralo para que no arranque solo.
+- **WoW:** cualquier cliente cuyo proceso se llame `$ProcessName` (por defecto `Wow.exe`).
 
 ## Uso
 
@@ -42,7 +57,7 @@ Fuera de esta carpeta:
   - **Main grande / mosaico:** lo mismo que `Alt+0`.
   - **Renumerar ventanas:** vuelve a poner los títulos `WoW 1..N`.
   - **Salir:** cierra el programa.
-- Solo puede haber una instancia a la vez (mutex `Global\WoWSwitcher_Miguel`); lanzarlo de nuevo no hace nada.
+- Solo puede haber una instancia a la vez (mutex global); lanzarlo de nuevo no hace nada.
 
 ## Cambiar las teclas
 
@@ -80,3 +95,7 @@ Si un atajo ya lo usa otro programa, el aviso al iniciar indica cuál no se pudo
 - 2026-12-17: añadido `Alt+8`: activar la ventana de WoW que tiene el ratón encima, sin clic (encendido por defecto).
 - 2026-12-17: hover más rápido (espera 50 ms, comprobación cada 15 ms).
 - 2026-12-22: el usuario añade un 5º cliente: añadido `Alt+5`; con 5 clientes el mosaico es 3x2 (un hueco libre abajo a la derecha) y en "main grande" hay 4 alts en la fila de abajo.
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).
